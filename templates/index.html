@@ -1,0 +1,25 @@
+<!DOCTYPE html>                      
+<html>                               
+<head>                               
+    <meta charset="UTF-8">           
+    <title>Interactive Graph</title> 
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script> 
+</head>                              
+<body>                               
+    <h2>Interactive Graph</h2>       
+    <div id="plot" style="width: 80%; height: 500px;"></div>
+
+    <script>                         
+        const plotData = JSON.parse('{{ data | tojson | safe }}');
+        const trace = {
+            x: plotData.x,
+            y: plotData.y,
+            mode: 'markers',
+            type: 'scatter'
+        };
+        Plotly.newPlot('plot', [trace]);
+    </script>
+    <script src="{{ url_for('static', filename='plot.js') }}"></script>                         
+
+</body>
+</html>
